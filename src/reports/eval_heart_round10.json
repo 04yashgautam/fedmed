@@ -1,0 +1,51 @@
+{
+  "disease": "heart",
+  "round": 10,
+  "checkpoint": "global_heart_round10.pt",
+  "n_samples": 60,
+  "n_positive": 22,
+  "n_negative": 38,
+  "accuracy": 0.55,
+  "f1_weighted": 0.5571141132509342,
+  "precision_weighted": 0.5716049382716049,
+  "recall_weighted": 0.55,
+  "roc_auc": 0.5729665071770336,
+  "average_precision": 0.5364001335429012,
+  "confusion_matrix": [
+    [
+      22,
+      16
+    ],
+    [
+      11,
+      11
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5789473684210527,
+      "f1-score": 0.6197183098591549,
+      "support": 38.0
+    },
+    "1": {
+      "precision": 0.4074074074074074,
+      "recall": 0.5,
+      "f1-score": 0.4489795918367347,
+      "support": 22.0
+    },
+    "accuracy": 0.55,
+    "macro avg": {
+      "precision": 0.537037037037037,
+      "recall": 0.5394736842105263,
+      "f1-score": 0.5343489508479448,
+      "support": 60.0
+    },
+    "weighted avg": {
+      "precision": 0.5716049382716049,
+      "recall": 0.55,
+      "f1-score": 0.5571141132509342,
+      "support": 60.0
+    }
+  }
+}

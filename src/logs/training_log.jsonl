@@ -1,119 +1,120 @@
-{"round": 1, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:52:00.422507"}
-{"round": 1, "hospital_id": 3, "disease": "uti", "accuracy": 0.7091, "f1": 0.5884, "epsilon": 3.9981, "timestamp": "2026-04-25T05:52:05.988824"}
-{"round": 1, "hospital_id": 1, "disease": "uti", "accuracy": 0.44, "f1": 0.2689, "epsilon": 3.6663, "timestamp": "2026-04-25T05:52:06.609917"}
-{"round": 1, "hospital_id": 0, "disease": "uti", "accuracy": 0.3571, "f1": 0.188, "epsilon": 3.1738, "timestamp": "2026-04-25T05:52:08.678561"}
-{"round": 2, "hospital_id": 3, "disease": "uti", "accuracy": 0.7971, "f1": 0.7071, "epsilon": 3.9981, "timestamp": "2026-04-25T05:52:16.412931"}
-{"round": 2, "hospital_id": 1, "disease": "uti", "accuracy": 0.5, "f1": 0.3333, "epsilon": 3.6663, "timestamp": "2026-04-25T05:52:16.756016"}
-{"round": 2, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:52:17.053242"}
-{"round": 2, "hospital_id": 0, "disease": "uti", "accuracy": 0.1818, "f1": 0.0559, "epsilon": 3.1738, "timestamp": "2026-04-25T05:52:18.122845"}
-{"round": 3, "hospital_id": 3, "disease": "uti", "accuracy": 0.7619, "f1": 0.6589, "epsilon": 3.9981, "timestamp": "2026-04-25T05:52:23.120923"}
-{"round": 3, "hospital_id": 1, "disease": "uti", "accuracy": 0.4516, "f1": 0.281, "epsilon": 3.6663, "timestamp": "2026-04-25T05:52:23.374402"}
-{"round": 3, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:52:23.553583"}
-{"round": 3, "hospital_id": 0, "disease": "uti", "accuracy": 0.2727, "f1": 0.1169, "epsilon": 3.1738, "timestamp": "2026-04-25T05:52:24.396478"}
-{"round": 4, "hospital_id": 3, "disease": "uti", "accuracy": 0.75, "f1": 0.6429, "epsilon": 3.9981, "timestamp": "2026-04-25T05:52:28.336587"}
-{"round": 4, "hospital_id": 1, "disease": "uti", "accuracy": 0.3429, "f1": 0.1751, "epsilon": 3.6663, "timestamp": "2026-04-25T05:52:28.571089"}
-{"round": 4, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:52:28.820151"}
-{"round": 4, "hospital_id": 0, "disease": "uti", "accuracy": 0.1429, "f1": 0.0357, "epsilon": 3.1738, "timestamp": "2026-04-25T05:52:29.644180"}
-{"round": 5, "hospital_id": 3, "disease": "uti", "accuracy": 0.75, "f1": 0.6429, "epsilon": 3.9981, "timestamp": "2026-04-25T05:52:33.719728"}
-{"round": 5, "hospital_id": 1, "disease": "uti", "accuracy": 0.48, "f1": 0.3114, "epsilon": 3.6663, "timestamp": "2026-04-25T05:52:33.975716"}
-{"round": 5, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:52:34.198912"}
-{"round": 5, "hospital_id": 0, "disease": "uti", "accuracy": 0.3636, "f1": 0.1939, "epsilon": 3.1738, "timestamp": "2026-04-25T05:52:34.984504"}
-{"round": 6, "hospital_id": 3, "disease": "uti", "accuracy": 0.8475, "f1": 0.7775, "epsilon": 3.9981, "timestamp": "2026-04-25T05:52:39.201789"}
-{"round": 6, "hospital_id": 1, "disease": "uti", "accuracy": 0.55, "f1": 0.3903, "epsilon": 3.6663, "timestamp": "2026-04-25T05:52:39.410926"}
-{"round": 6, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:52:39.634074"}
-{"round": 6, "hospital_id": 0, "disease": "uti", "accuracy": 0.2, "f1": 0.0667, "epsilon": 3.1738, "timestamp": "2026-04-25T05:52:40.384414"}
-{"round": 7, "hospital_id": 3, "disease": "uti", "accuracy": 0.6739, "f1": 0.5426, "epsilon": 3.9981, "timestamp": "2026-04-25T05:52:44.561083"}
-{"round": 7, "hospital_id": 1, "disease": "uti", "accuracy": 0.4375, "f1": 0.2663, "epsilon": 3.6663, "timestamp": "2026-04-25T05:52:44.838057"}
-{"round": 7, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:52:45.000468"}
-{"round": 7, "hospital_id": 0, "disease": "uti", "accuracy": 0.1111, "f1": 0.0222, "epsilon": 3.1738, "timestamp": "2026-04-25T05:52:45.793146"}
-{"round": 8, "hospital_id": 3, "disease": "uti", "accuracy": 0.7895, "f1": 0.6966, "epsilon": 3.9981, "timestamp": "2026-04-25T05:52:50.047249"}
-{"round": 8, "hospital_id": 1, "disease": "uti", "accuracy": 0.3077, "f1": 0.1448, "epsilon": 3.6663, "timestamp": "2026-04-25T05:52:50.328657"}
-{"round": 8, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:52:50.505101"}
-{"round": 8, "hospital_id": 0, "disease": "uti", "accuracy": 0.2222, "f1": 0.0808, "epsilon": 3.1738, "timestamp": "2026-04-25T05:52:51.368737"}
-{"round": 9, "hospital_id": 3, "disease": "uti", "accuracy": 0.7049, "f1": 0.5829, "epsilon": 3.9981, "timestamp": "2026-04-25T05:52:55.744162"}
-{"round": 9, "hospital_id": 1, "disease": "uti", "accuracy": 0.4348, "f1": 0.2635, "epsilon": 3.6663, "timestamp": "2026-04-25T05:52:56.062163"}
-{"round": 9, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:52:56.388555"}
-{"round": 9, "hospital_id": 0, "disease": "uti", "accuracy": 0.0909, "f1": 0.0152, "epsilon": 3.1738, "timestamp": "2026-04-25T05:52:57.319384"}
-{"round": 10, "hospital_id": 3, "disease": "uti", "accuracy": 0.65, "f1": 0.5121, "epsilon": 3.9981, "timestamp": "2026-04-25T05:53:02.683891"}
-{"round": 10, "hospital_id": 1, "disease": "uti", "accuracy": 0.4211, "f1": 0.2495, "epsilon": 3.6663, "timestamp": "2026-04-25T05:53:03.037773"}
-{"round": 10, "hospital_id": 2, "disease": "uti", "accuracy": 0.0, "f1": 0.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:53:03.203089"}
-{"round": 10, "hospital_id": 0, "disease": "uti", "accuracy": 0.2857, "f1": 0.127, "epsilon": 3.1738, "timestamp": "2026-04-25T05:53:03.987402"}
-{"round": 1, "hospital_id": 0, "disease": "diabetes", "accuracy": 0.3192, "f1": 0.306, "epsilon": 4.6983, "timestamp": "2026-04-25T05:53:29.117215"}
-{"round": 1, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.8642, "f1": 0.8012, "epsilon": 4.1892, "timestamp": "2026-04-25T05:53:34.257736"}
-{"round": 1, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.3645, "f1": 0.2255, "epsilon": 4.6543, "timestamp": "2026-04-25T05:53:34.777474"}
-{"round": 1, "hospital_id": 3, "disease": "diabetes", "accuracy": 0.2, "f1": 0.0667, "epsilon": 3.4391, "timestamp": "2026-04-25T05:53:35.221651"}
-{"round": 2, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.8367, "f1": 0.7902, "epsilon": 4.1892, "timestamp": "2026-04-25T05:53:38.877767"}
-{"round": 2, "hospital_id": 0, "disease": "diabetes", "accuracy": 0.7306, "f1": 0.7206, "epsilon": 4.6983, "timestamp": "2026-04-25T05:53:39.097247"}
-{"round": 2, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.4479, "f1": 0.4286, "epsilon": 4.6543, "timestamp": "2026-04-25T05:53:39.097247"}
-{"round": 2, "hospital_id": 3, "disease": "diabetes", "accuracy": 0.125, "f1": 0.0278, "epsilon": 3.4391, "timestamp": "2026-04-25T05:53:39.597802"}
-{"round": 3, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.6562, "f1": 0.6464, "epsilon": 4.1892, "timestamp": "2026-04-25T05:53:43.161320"}
-{"round": 3, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.5839, "f1": 0.5322, "epsilon": 4.6543, "timestamp": "2026-04-25T05:53:43.367098"}
-{"round": 3, "hospital_id": 3, "disease": "diabetes", "accuracy": 0.4118, "f1": 0.437, "epsilon": 3.4391, "timestamp": "2026-04-25T05:53:44.036874"}
-{"round": 4, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.3241, "f1": 0.3672, "epsilon": 4.1892, "timestamp": "2026-04-25T05:53:47.634495"}
-{"round": 4, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.6405, "f1": 0.5317, "epsilon": 4.6543, "timestamp": "2026-04-25T05:53:47.904635"}
-{"round": 4, "hospital_id": 0, "disease": "diabetes", "accuracy": 0.8057, "f1": 0.719, "epsilon": 4.6983, "timestamp": "2026-04-25T05:53:47.929287"}
-{"round": 4, "hospital_id": 3, "disease": "diabetes", "accuracy": 1.0, "f1": 1.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:53:48.472811"}
-{"round": 5, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.191, "f1": 0.2131, "epsilon": 4.1892, "timestamp": "2026-04-25T05:53:52.042736"}
-{"round": 5, "hospital_id": 0, "disease": "diabetes", "accuracy": 0.7864, "f1": 0.6923, "epsilon": 4.6983, "timestamp": "2026-04-25T05:53:52.330336"}
-{"round": 5, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.6981, "f1": 0.5766, "epsilon": 4.6543, "timestamp": "2026-04-25T05:53:52.466841"}
-{"round": 5, "hospital_id": 3, "disease": "diabetes", "accuracy": 0.875, "f1": 0.8167, "epsilon": 3.4391, "timestamp": "2026-04-25T05:53:52.979171"}
-{"round": 6, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.1635, "f1": 0.0886, "epsilon": 4.1892, "timestamp": "2026-04-25T05:53:56.431963"}
-{"round": 6, "hospital_id": 0, "disease": "diabetes", "accuracy": 0.7925, "f1": 0.7008, "epsilon": 4.6983, "timestamp": "2026-04-25T05:53:56.631893"}
-{"round": 6, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.631, "f1": 0.4883, "epsilon": 4.6543, "timestamp": "2026-04-25T05:53:56.894198"}
-{"round": 6, "hospital_id": 3, "disease": "diabetes", "accuracy": 0.9, "f1": 0.8526, "epsilon": 3.4391, "timestamp": "2026-04-25T05:53:57.352568"}
-{"round": 7, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.1124, "f1": 0.0227, "epsilon": 4.1892, "timestamp": "2026-04-25T05:54:00.921783"}
-{"round": 7, "hospital_id": 0, "disease": "diabetes", "accuracy": 0.7393, "f1": 0.6284, "epsilon": 4.6983, "timestamp": "2026-04-25T05:54:01.137798"}
-{"round": 7, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.5739, "f1": 0.4186, "epsilon": 4.6543, "timestamp": "2026-04-25T05:54:01.331269"}
-{"round": 7, "hospital_id": 3, "disease": "diabetes", "accuracy": 0.7727, "f1": 0.6737, "epsilon": 3.4391, "timestamp": "2026-04-25T05:54:01.866579"}
-{"round": 8, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.165, "f1": 0.0468, "epsilon": 4.1892, "timestamp": "2026-04-25T05:54:05.496950"}
-{"round": 8, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.6221, "f1": 0.4772, "epsilon": 4.6543, "timestamp": "2026-04-25T05:54:05.816376"}
-{"round": 8, "hospital_id": 0, "disease": "diabetes", "accuracy": 0.782, "f1": 0.6864, "epsilon": 4.6983, "timestamp": "2026-04-25T05:54:05.876927"}
-{"round": 8, "hospital_id": 3, "disease": "diabetes", "accuracy": 0.8, "f1": 0.7111, "epsilon": 3.4391, "timestamp": "2026-04-25T05:54:06.484036"}
-{"round": 9, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.098, "f1": 0.0175, "epsilon": 4.1892, "timestamp": "2026-04-25T05:54:10.118948"}
-{"round": 9, "hospital_id": 0, "disease": "diabetes", "accuracy": 0.7554, "f1": 0.6501, "epsilon": 4.6983, "timestamp": "2026-04-25T05:54:10.331029"}
-{"round": 9, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.6346, "f1": 0.4927, "epsilon": 4.6543, "timestamp": "2026-04-25T05:54:10.368703"}
-{"round": 9, "hospital_id": 3, "disease": "diabetes", "accuracy": 0.9444, "f1": 0.9175, "epsilon": 3.4391, "timestamp": "2026-04-25T05:54:10.817520"}
-{"round": 10, "hospital_id": 2, "disease": "diabetes", "accuracy": 0.0879, "f1": 0.0142, "epsilon": 4.1892, "timestamp": "2026-04-25T05:54:14.371104"}
-{"round": 10, "hospital_id": 0, "disease": "diabetes", "accuracy": 0.8024, "f1": 0.7145, "epsilon": 4.6983, "timestamp": "2026-04-25T05:54:14.514615"}
-{"round": 10, "hospital_id": 1, "disease": "diabetes", "accuracy": 0.6409, "f1": 0.5006, "epsilon": 4.6543, "timestamp": "2026-04-25T05:54:14.699174"}
-{"round": 10, "hospital_id": 3, "disease": "diabetes", "accuracy": 0.7857, "f1": 0.6914, "epsilon": 3.4391, "timestamp": "2026-04-25T05:54:15.133165"}
-{"round": 1, "hospital_id": 1, "disease": "heart", "accuracy": 0.3478, "f1": 0.1795, "epsilon": 4.0788, "timestamp": "2026-04-25T05:54:34.891615"}
-{"round": 1, "hospital_id": 3, "disease": "heart", "accuracy": 0.4135, "f1": 0.3177, "epsilon": 4.2682, "timestamp": "2026-04-25T05:54:39.883284"}
-{"round": 1, "hospital_id": 2, "disease": "heart", "accuracy": 0.9231, "f1": 0.8862, "epsilon": 4.1574, "timestamp": "2026-04-25T05:54:40.317444"}
-{"round": 1, "hospital_id": 0, "disease": "heart", "accuracy": 1.0, "f1": 1.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:54:40.842856"}
-{"round": 2, "hospital_id": 2, "disease": "heart", "accuracy": 0.9091, "f1": 0.8658, "epsilon": 4.1574, "timestamp": "2026-04-25T05:54:44.676142"}
-{"round": 2, "hospital_id": 1, "disease": "heart", "accuracy": 0.3676, "f1": 0.2465, "epsilon": 4.0788, "timestamp": "2026-04-25T05:54:44.692194"}
-{"round": 2, "hospital_id": 3, "disease": "heart", "accuracy": 0.4545, "f1": 0.3612, "epsilon": 4.2682, "timestamp": "2026-04-25T05:54:44.713141"}
-{"round": 2, "hospital_id": 0, "disease": "heart", "accuracy": 1.0, "f1": 1.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:54:45.228317"}
-{"round": 3, "hospital_id": 2, "disease": "heart", "accuracy": 0.9157, "f1": 0.8754, "epsilon": 4.1574, "timestamp": "2026-04-25T05:54:49.344558"}
-{"round": 3, "hospital_id": 3, "disease": "heart", "accuracy": 0.4615, "f1": 0.3879, "epsilon": 4.2682, "timestamp": "2026-04-25T05:54:49.362916"}
-{"round": 3, "hospital_id": 1, "disease": "heart", "accuracy": 0.4615, "f1": 0.3528, "epsilon": 4.0788, "timestamp": "2026-04-25T05:54:49.540621"}
-{"round": 3, "hospital_id": 0, "disease": "heart", "accuracy": 0.9167, "f1": 0.8768, "epsilon": 3.4391, "timestamp": "2026-04-25T05:54:50.010836"}
-{"round": 4, "hospital_id": 1, "disease": "heart", "accuracy": 0.4242, "f1": 0.3266, "epsilon": 4.0788, "timestamp": "2026-04-25T05:54:53.865948"}
-{"round": 4, "hospital_id": 2, "disease": "heart", "accuracy": 0.9263, "f1": 0.8909, "epsilon": 4.1574, "timestamp": "2026-04-25T05:54:53.870460"}
-{"round": 4, "hospital_id": 3, "disease": "heart", "accuracy": 0.4615, "f1": 0.4086, "epsilon": 4.2682, "timestamp": "2026-04-25T05:54:54.141552"}
-{"round": 4, "hospital_id": 0, "disease": "heart", "accuracy": 0.8148, "f1": 0.7317, "epsilon": 3.4391, "timestamp": "2026-04-25T05:54:54.670461"}
-{"round": 5, "hospital_id": 3, "disease": "heart", "accuracy": 0.4463, "f1": 0.4165, "epsilon": 4.2682, "timestamp": "2026-04-25T05:54:58.470686"}
-{"round": 5, "hospital_id": 2, "disease": "heart", "accuracy": 0.8646, "f1": 0.8018, "epsilon": 4.1574, "timestamp": "2026-04-25T05:54:58.625639"}
-{"round": 5, "hospital_id": 1, "disease": "heart", "accuracy": 0.4471, "f1": 0.3622, "epsilon": 4.0788, "timestamp": "2026-04-25T05:54:58.863671"}
-{"round": 5, "hospital_id": 0, "disease": "heart", "accuracy": 0.8571, "f1": 0.7912, "epsilon": 3.4391, "timestamp": "2026-04-25T05:54:59.483602"}
-{"round": 6, "hospital_id": 1, "disease": "heart", "accuracy": 0.5135, "f1": 0.4186, "epsilon": 4.0788, "timestamp": "2026-04-25T05:55:03.356733"}
-{"round": 6, "hospital_id": 3, "disease": "heart", "accuracy": 0.4359, "f1": 0.3787, "epsilon": 4.2682, "timestamp": "2026-04-25T05:55:03.448763"}
-{"round": 6, "hospital_id": 2, "disease": "heart", "accuracy": 0.8738, "f1": 0.8149, "epsilon": 4.1574, "timestamp": "2026-04-25T05:55:03.681811"}
-{"round": 6, "hospital_id": 0, "disease": "heart", "accuracy": 1.0, "f1": 1.0, "epsilon": 3.4391, "timestamp": "2026-04-25T05:55:03.981723"}
-{"round": 7, "hospital_id": 3, "disease": "heart", "accuracy": 0.4766, "f1": 0.4267, "epsilon": 4.2682, "timestamp": "2026-04-25T05:55:07.840373"}
-{"round": 7, "hospital_id": 2, "disease": "heart", "accuracy": 0.883, "f1": 0.8281, "epsilon": 4.1574, "timestamp": "2026-04-25T05:55:07.942331"}
-{"round": 7, "hospital_id": 1, "disease": "heart", "accuracy": 0.4769, "f1": 0.4643, "epsilon": 4.0788, "timestamp": "2026-04-25T05:55:08.004511"}
-{"round": 7, "hospital_id": 0, "disease": "heart", "accuracy": 0.9, "f1": 0.8526, "epsilon": 3.4391, "timestamp": "2026-04-25T05:55:08.518138"}
-{"round": 8, "hospital_id": 3, "disease": "heart", "accuracy": 0.5575, "f1": 0.5523, "epsilon": 4.2682, "timestamp": "2026-04-25T05:55:11.615391"}
-{"round": 8, "hospital_id": 2, "disease": "heart", "accuracy": 0.9412, "f1": 0.9127, "epsilon": 4.1574, "timestamp": "2026-04-25T05:55:11.748782"}
-{"round": 8, "hospital_id": 1, "disease": "heart", "accuracy": 0.359, "f1": 0.2588, "epsilon": 4.0788, "timestamp": "2026-04-25T05:55:11.804361"}
-{"round": 8, "hospital_id": 0, "disease": "heart", "accuracy": 0.8889, "f1": 0.8366, "epsilon": 3.4391, "timestamp": "2026-04-25T05:55:12.377488"}
-{"round": 9, "hospital_id": 3, "disease": "heart", "accuracy": 0.592, "f1": 0.5871, "epsilon": 4.2682, "timestamp": "2026-04-25T05:55:16.162261"}
-{"round": 9, "hospital_id": 2, "disease": "heart", "accuracy": 0.9091, "f1": 0.8658, "epsilon": 4.1574, "timestamp": "2026-04-25T05:55:16.452145"}
-{"round": 9, "hospital_id": 1, "disease": "heart", "accuracy": 0.5, "f1": 0.4708, "epsilon": 4.0788, "timestamp": "2026-04-25T05:55:16.468798"}
-{"round": 9, "hospital_id": 0, "disease": "heart", "accuracy": 0.7222, "f1": 0.6057, "epsilon": 3.4391, "timestamp": "2026-04-25T05:55:16.977848"}
-{"round": 10, "hospital_id": 3, "disease": "heart", "accuracy": 0.5344, "f1": 0.5101, "epsilon": 4.2682, "timestamp": "2026-04-25T05:55:20.745164"}
-{"round": 10, "hospital_id": 1, "disease": "heart", "accuracy": 0.4286, "f1": 0.3673, "epsilon": 4.0788, "timestamp": "2026-04-25T05:55:20.843250"}
-{"round": 10, "hospital_id": 2, "disease": "heart", "accuracy": 0.9239, "f1": 0.8874, "epsilon": 4.1574, "timestamp": "2026-04-25T05:55:20.960271"}
-{"round": 10, "hospital_id": 0, "disease": "heart", "accuracy": 0.8571, "f1": 0.7912, "epsilon": 3.4391, "timestamp": "2026-04-25T05:55:21.727028"}
+{"round": 1, "hospital_id": 2, "disease": "uti", "train_accuracy": 0.7857, "train_f1": 0.88, "val_accuracy": 0.75, "val_f1": 0.8571, "epsilon": 2.146, "timestamp": "2026-05-06T12:18:56.527973"}
+{"round": 1, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:01.414967"}
+{"round": 1, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.3958, "train_f1": 0.4172, "val_accuracy": 0.3077, "val_f1": 0.3077, "epsilon": 3.0674, "timestamp": "2026-05-06T12:19:04.463863"}
+{"round": 1, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.5333, "train_f1": 0.475, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:19:06.496359"}
+{"round": 2, "hospital_id": 2, "disease": "uti", "train_accuracy": 0.7857, "train_f1": 0.88, "val_accuracy": 0.75, "val_f1": 0.8571, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:10.928692"}
+{"round": 2, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:10.928692"}
+{"round": 2, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.4314, "train_f1": 0.4551, "val_accuracy": 0.3077, "val_f1": 0.3077, "epsilon": 3.0674, "timestamp": "2026-05-06T12:19:14.056988"}
+{"round": 2, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.6667, "train_f1": 0.6402, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:19:15.990162"}
+{"round": 3, "hospital_id": 2, "disease": "uti", "train_accuracy": 0.7857, "train_f1": 0.88, "val_accuracy": 0.75, "val_f1": 0.8571, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:20.710391"}
+{"round": 3, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:20.710391"}
+{"round": 3, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.4727, "train_f1": 0.4903, "val_accuracy": 0.3077, "val_f1": 0.3077, "epsilon": 3.0674, "timestamp": "2026-05-06T12:19:23.977327"}
+{"round": 3, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.6957, "train_f1": 0.6292, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:19:25.936299"}
+{"round": 4, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:30.323502"}
+{"round": 4, "hospital_id": 2, "disease": "uti", "train_accuracy": 0.7857, "train_f1": 0.88, "val_accuracy": 0.75, "val_f1": 0.8571, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:30.324504"}
+{"round": 4, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.4754, "train_f1": 0.4953, "val_accuracy": 0.3077, "val_f1": 0.3077, "epsilon": 3.0674, "timestamp": "2026-05-06T12:19:33.336624"}
+{"round": 4, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.619, "train_f1": 0.5646, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:19:35.244060"}
+{"round": 5, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:39.762818"}
+{"round": 5, "hospital_id": 2, "disease": "uti", "train_accuracy": 0.7857, "train_f1": 0.88, "val_accuracy": 0.75, "val_f1": 0.8571, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:39.765818"}
+{"round": 5, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.5, "train_f1": 0.4862, "val_accuracy": 0.3077, "val_f1": 0.3077, "epsilon": 3.0674, "timestamp": "2026-05-06T12:19:42.841281"}
+{"round": 5, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.5714, "train_f1": 0.5397, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:19:44.756802"}
+{"round": 6, "hospital_id": 2, "disease": "uti", "train_accuracy": 0.7857, "train_f1": 0.88, "val_accuracy": 0.75, "val_f1": 0.8571, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:49.435741"}
+{"round": 6, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:49.438740"}
+{"round": 6, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.5111, "train_f1": 0.5609, "val_accuracy": 0.3077, "val_f1": 0.3077, "epsilon": 3.0674, "timestamp": "2026-05-06T12:19:52.644602"}
+{"round": 6, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.5238, "train_f1": 0.5009, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:19:54.603678"}
+{"round": 7, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:59.635258"}
+{"round": 7, "hospital_id": 2, "disease": "uti", "train_accuracy": 0.7857, "train_f1": 0.88, "val_accuracy": 0.75, "val_f1": 0.8571, "epsilon": 2.146, "timestamp": "2026-05-06T12:19:59.636258"}
+{"round": 7, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.4889, "train_f1": 0.5103, "val_accuracy": 0.3077, "val_f1": 0.3077, "epsilon": 3.0674, "timestamp": "2026-05-06T12:20:02.921701"}
+{"round": 7, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.6296, "train_f1": 0.5437, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:20:04.869496"}
+{"round": 8, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:20:09.340960"}
+{"round": 8, "hospital_id": 2, "disease": "uti", "train_accuracy": 0.7857, "train_f1": 0.88, "val_accuracy": 0.75, "val_f1": 0.8571, "epsilon": 2.146, "timestamp": "2026-05-06T12:20:09.343475"}
+{"round": 8, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.5283, "train_f1": 0.5915, "val_accuracy": 0.3846, "val_f1": 0.4066, "epsilon": 3.0674, "timestamp": "2026-05-06T12:20:12.652160"}
+{"round": 8, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.6071, "train_f1": 0.581, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:20:14.643876"}
+{"round": 9, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:20:19.793235"}
+"}
+{"round": 9, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.5, "train_f1": 0.5104, "val_accuracy": 0.3846, "val_f1": 0.4066, "epsilon": 3.0674, "timestamp": "2026-05-06T12:20:23.148395"}
+{"round": 9, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.6, "train_f1": 0.5651, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:20:25.041260"}
+{"round": 10, "hospital_id": 2, "disease": "uti", "train_accuracy": 0.7857, "train_f1": 0.88, "val_accuracy": 0.75, "val_f1": 0.8571, "epsilon": 2.146, "timestamp": "2026-05-06T12:20:29.946396"}
+{"round": 10, "hospital_id": 0, "disease": "uti", "train_accuracy": 0.75, "train_f1": 0.7917, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.146, "timestamp": "2026-05-06T12:20:29.952393"}
+{"round": 10, "hospital_id": 3, "disease": "uti", "train_accuracy": 0.5192, "train_f1": 0.5315, "val_accuracy": 0.3846, "val_f1": 0.4066, "epsilon": 3.0674, "timestamp": "2026-05-06T12:20:33.094796"}
+{"round": 10, "hospital_id": 1, "disease": "uti", "train_accuracy": 0.5417, "train_f1": 0.5295, "val_accuracy": 1.0, "val_f1": 1.0, "epsilon": 2.6533, "timestamp": "2026-05-06T12:20:35.209649"}
+{"round": 1, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.1644, "train_f1": 0.2002, "val_accuracy": 0.0476, "val_f1": 0.0043, "epsilon": 3.2574, "timestamp": "2026-05-06T12:20:58.779452"}
+{"round": 1, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.48, "train_f1": 0.3284, "val_accuracy": 0.3696, "val_f1": 0.2445, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:04.034549"}
+{"round": 1, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.3583, "train_f1": 0.2377, "val_accuracy": 0.225, "val_f1": 0.1306, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:04.379566"}
+{"round": 1, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.4088, "train_f1": 0.2755, "val_accuracy": 0.4167, "val_f1": 0.3255, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:04.478083"}
+{"round": 2, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.3764, "train_f1": 0.2813, "val_accuracy": 0.4167, "val_f1": 0.3255, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:09.606204"}
+{"round": 2, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.1566, "train_f1": 0.2302, "val_accuracy": 0.0952, "val_f1": 0.0952, "epsilon": 3.2574, "timestamp": "2026-05-06T12:21:09.644208"}
+{"round": 2, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.4876, "train_f1": 0.3674, "val_accuracy": 0.3696, "val_f1": 0.2445, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:09.650208"}
+{"round": 2, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.3652, "train_f1": 0.3104, "val_accuracy": 0.3, "val_f1": 0.2807, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:09.700717"}
+{"round": 3, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.5057, "train_f1": 0.3779, "val_accuracy": 0.3696, "val_f1": 0.2445, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:14.589828"}
+{"round": 3, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.4439, "train_f1": 0.4134, "val_accuracy": 0.35, "val_f1": 0.35, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:14.815340"}
+{"round": 3, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.1975, "train_f1": 0.3177, "val_accuracy": 0.1429, "val_f1": 0.1779, "epsilon": 3.2574, "timestamp": "2026-05-06T12:21:14.960853"}
+{"round": 3, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.4527, "train_f1": 0.4216, "val_accuracy": 0.4375, "val_f1": 0.3793, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:15.046366"}
+{"round": 4, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.4216, "train_f1": 0.3721, "val_accuracy": 0.413, "val_f1": 0.3451, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:20.025224"}
+{"round": 4, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.5031, "train_f1": 0.5113, "val_accuracy": 0.425, "val_f1": 0.4587, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:20.124742"}
+{"round": 4, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.3636, "train_f1": 0.3439, "val_accuracy": 0.4583, "val_f1": 0.4239, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:20.155741"}
+{"round": 4, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.274, "train_f1": 0.4019, "val_accuracy": 0.1429, "val_f1": 0.1779, "epsilon": 3.2574, "timestamp": "2026-05-06T12:21:20.378769"}
+{"round": 5, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.4725, "train_f1": 0.4713, "val_accuracy": 0.5208, "val_f1": 0.5215, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:25.308014"}
+{"round": 5, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.5099, "train_f1": 0.5129, "val_accuracy": 0.475, "val_f1": 0.5092, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:25.467522"}
+{"round": 5, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.5, "train_f1": 0.6491, "val_accuracy": 0.4762, "val_f1": 0.5985, "epsilon": 3.2574, "timestamp": "2026-05-06T12:21:25.645545"}
+{"round": 5, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.4294, "train_f1": 0.3987, "val_accuracy": 0.4348, "val_f1": 0.3787, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:25.852582"}
+{"round": 6, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.6364, "train_f1": 0.6547, "val_accuracy": 0.55, "val_f1": 0.5714, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:30.551670"}
+{"round": 6, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.5419, "train_f1": 0.546, "val_accuracy": 0.5625, "val_f1": 0.5631, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:30.727457"}
+{"round": 6, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.4975, "train_f1": 0.4767, "val_accuracy": 0.5, "val_f1": 0.4907, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:30.754290"}
+{"round": 6, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.5455, "train_f1": 0.6757, "val_accuracy": 0.5714, "val_f1": 0.6845, "epsilon": 3.2574, "timestamp": "2026-05-06T12:21:31.173411"}
+{"round": 7, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.5674, "train_f1": 0.5658, "val_accuracy": 0.625, "val_f1": 0.6196, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:36.226416"}
+{"round": 7, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.5342, "train_f1": 0.5436, "val_accuracy": 0.6, "val_f1": 0.6113, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:36.285939"}
+{"round": 7, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.5934, "train_f1": 0.5876, "val_accuracy": 0.5652, "val_f1": 0.5702, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:36.442452"}
+{"round": 7, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.6471, "train_f1": 0.7561, "val_accuracy": 0.619, "val_f1": 0.7238, "epsilon": 3.2574, "timestamp": "2026-05-06T12:21:36.513451"}
+{"round": 8, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.8023, "train_f1": 0.8469, "val_accuracy": 0.8571, "val_f1": 0.8942, "epsilon": 3.2574, "timestamp": "2026-05-06T12:21:41.705378"}
+{"round": 8, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.5659, "train_f1": 0.5344, "val_accuracy": 0.6458, "val_f1": 0.607, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:41.762897"}
+{"round": 8, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.5882, "train_f1": 0.5832, "val_accuracy": 0.6522, "val_f1": 0.642, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:41.962051"}
+{"round": 8, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.6623, "train_f1": 0.6527, "val_accuracy": 0.7, "val_f1": 0.6882, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:42.003052"}
+{"round": 9, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.6989, "train_f1": 0.6569, "val_accuracy": 0.775, "val_f1": 0.7462, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:47.046860"}
+{"round": 9, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.543, "train_f1": 0.478, "val_accuracy": 0.625, "val_f1": 0.5434, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:47.047863"}
+{"round": 9, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.6237, "train_f1": 0.5813, "val_accuracy": 0.6304, "val_f1": 0.5795, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:47.240884"}
+{"round": 9, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.9022, "train_f1": 0.897, "val_accuracy": 0.9048, "val_f1": 0.9261, "epsilon": 3.2574, "timestamp": "2026-05-06T12:21:47.496908"}
+{"round": 10, "hospital_id": 1, "disease": "diabetes", "train_accuracy": 0.5943, "train_f1": 0.5111, "val_accuracy": 0.6087, "val_f1": 0.5454, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:52.455421"}
+{"round": 10, "hospital_id": 3, "disease": "diabetes", "train_accuracy": 0.6264, "train_f1": 0.5479, "val_accuracy": 0.8, "val_f1": 0.7662, "epsilon": 3.4864, "timestamp": "2026-05-06T12:21:52.570030"}
+{"round": 10, "hospital_id": 2, "disease": "diabetes", "train_accuracy": 0.6772, "train_f1": 0.641, "val_accuracy": 0.6458, "val_f1": 0.578, "epsilon": 3.5658, "timestamp": "2026-05-06T12:21:52.632029"}
+{"round": 10, "hospital_id": 0, "disease": "diabetes", "train_accuracy": 0.9159, "train_f1": 0.9204, "val_accuracy": 0.9048, "val_f1": 0.9048, "epsilon": 3.2574, "timestamp": "2026-05-06T12:21:52.849066"}
+{"round": 1, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.4444, "train_f1": 0.4646, "val_accuracy": 0.4, "val_f1": 0.425, "epsilon": 2.9108, "timestamp": "2026-05-06T12:22:16.551586"}
+{"round": 1, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.6512, "train_f1": 0.659, "val_accuracy": 0.3846, "val_f1": 0.3846, "epsilon": 3.0674, "timestamp": "2026-05-06T12:22:20.847385"}
+{"round": 1, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.589, "train_f1": 0.5575, "val_accuracy": 0.35, "val_f1": 0.3933, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:20.920389"}
+{"round": 1, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.5231, "train_f1": 0.5279, "val_accuracy": 0.4706, "val_f1": 0.452, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:21.606222"}
+{"round": 2, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.5918, "train_f1": 0.6021, "val_accuracy": 0.3846, "val_f1": 0.3846, "epsilon": 3.0674, "timestamp": "2026-05-06T12:22:29.004374"}
+{"round": 2, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.5581, "train_f1": 0.5214, "val_accuracy": 0.4, "val_f1": 0.4375, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:29.905075"}
+{"round": 2, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.4225, "train_f1": 0.4255, "val_accuracy": 0.5294, "val_f1": 0.5229, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:29.943079"}
+{"round": 2, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.5, "train_f1": 0.52, "val_accuracy": 0.5, "val_f1": 0.5165, "epsilon": 2.9108, "timestamp": "2026-05-06T12:22:30.623637"}
+{"round": 3, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.5349, "train_f1": 0.5349, "val_accuracy": 0.3846, "val_f1": 0.3846, "epsilon": 3.0674, "timestamp": "2026-05-06T12:22:37.551923"}
+{"round": 3, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.5, "train_f1": 0.5059, "val_accuracy": 0.4706, "val_f1": 0.452, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:38.681849"}
+{"round": 3, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.6353, "train_f1": 0.6128, "val_accuracy": 0.45, "val_f1": 0.4867, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:38.830367"}
+{"round": 3, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.4706, "train_f1": 0.4819, "val_accuracy": 0.5, "val_f1": 0.5165, "epsilon": 2.9108, "timestamp": "2026-05-06T12:22:39.844448"}
+{"round": 4, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.5319, "train_f1": 0.5418, "val_accuracy": 0.4615, "val_f1": 0.4615, "epsilon": 3.0674, "timestamp": "2026-05-06T12:22:47.016239"}
+{"round": 4, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.6533, "train_f1": 0.6423, "val_accuracy": 0.4, "val_f1": 0.4396, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:47.404310"}
+{"round": 4, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.5263, "train_f1": 0.5346, "val_accuracy": 0.4706, "val_f1": 0.452, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:48.132082"}
+{"round": 4, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.475, "train_f1": 0.4798, "val_accuracy": 0.5, "val_f1": 0.5165, "epsilon": 2.9108, "timestamp": "2026-05-06T12:22:48.770749"}
+{"round": 5, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.6604, "train_f1": 0.6638, "val_accuracy": 0.3846, "val_f1": 0.3773, "epsilon": 3.0674, "timestamp": "2026-05-06T12:22:56.449906"}
+{"round": 5, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.7111, "train_f1": 0.7058, "val_accuracy": 0.45, "val_f1": 0.4867, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:56.625553"}
+{"round": 5, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.5077, "train_f1": 0.5093, "val_accuracy": 0.5294, "val_f1": 0.5229, "epsilon": 3.1738, "timestamp": "2026-05-06T12:22:57.023044"}
+{"round": 5, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.4048, "train_f1": 0.4167, "val_accuracy": 0.5, "val_f1": 0.5165, "epsilon": 2.9108, "timestamp": "2026-05-06T12:22:57.530561"}
+{"round": 6, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.6429, "train_f1": 0.6447, "val_accuracy": 0.4615, "val_f1": 0.442, "epsilon": 3.0674, "timestamp": "2026-05-06T12:23:05.021221"}
+{"round": 6, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.6364, "train_f1": 0.6178, "val_accuracy": 0.45, "val_f1": 0.4867, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:05.692391"}
+{"round": 6, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.4872, "train_f1": 0.4852, "val_accuracy": 0.5294, "val_f1": 0.5229, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:06.011015"}
+{"round": 6, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.4074, "train_f1": 0.4074, "val_accuracy": 0.5, "val_f1": 0.5165, "epsilon": 2.9108, "timestamp": "2026-05-06T12:23:07.078594"}
+{"round": 7, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.6739, "train_f1": 0.6741, "val_accuracy": 0.4615, "val_f1": 0.442, "epsilon": 3.0674, "timestamp": "2026-05-06T12:23:14.927831"}
+{"round": 7, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.5094, "train_f1": 0.5322, "val_accuracy": 0.5294, "val_f1": 0.5229, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:15.571088"}
+{"round": 7, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.7619, "train_f1": 0.7581, "val_accuracy": 0.45, "val_f1": 0.4867, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:15.771603"}
+{"round": 7, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.3103, "train_f1": 0.3591, "val_accuracy": 0.5, "val_f1": 0.5165, "epsilon": 2.9108, "timestamp": "2026-05-06T12:23:17.044388"}
+{"round": 8, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.6604, "train_f1": 0.6637, "val_accuracy": 0.4615, "val_f1": 0.442, "epsilon": 3.0674, "timestamp": "2026-05-06T12:23:25.063517"}
+{"round": 8, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.5455, "train_f1": 0.553, "val_accuracy": 0.5294, "val_f1": 0.5229, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:25.124517"}
+{"round": 8, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.6512, "train_f1": 0.6393, "val_accuracy": 0.45, "val_f1": 0.4867, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:25.158517"}
+{"round": 8, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.45, "train_f1": 0.4672, "val_accuracy": 0.5, "val_f1": 0.5165, "epsilon": 2.9108, "timestamp": "2026-05-06T12:23:26.467516"}
+{"round": 9, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.6071, "train_f1": 0.6197, "val_accuracy": 0.4615, "val_f1": 0.442, "epsilon": 3.0674, "timestamp": "2026-05-06T12:23:34.724665"}
+{"round": 9, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.5802, "train_f1": 0.563, "val_accuracy": 0.5294, "val_f1": 0.5229, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:35.269238"}
+{"round": 9, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.6842, "train_f1": 0.6713, "val_accuracy": 0.45, "val_f1": 0.4867, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:35.660193"}
+{"round": 9, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.4324, "train_f1": 0.4369, "val_accuracy": 0.5, "val_f1": 0.5165, "epsilon": 2.9108, "timestamp": "2026-05-06T12:23:36.525786"}
+{"round": 10, "hospital_id": 1, "disease": "heart", "train_accuracy": 0.72, "train_f1": 0.72, "val_accuracy": 0.5385, "val_f1": 0.5038, "epsilon": 3.0674, "timestamp": "2026-05-06T12:23:44.458383"}
+{"round": 10, "hospital_id": 3, "disease": "heart", "train_accuracy": 0.5942, "train_f1": 0.5862, "val_accuracy": 0.5, "val_f1": 0.533, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:44.989423"}
+{"round": 10, "hospital_id": 2, "disease": "heart", "train_accuracy": 0.5455, "train_f1": 0.547, "val_accuracy": 0.5294, "val_f1": 0.5229, "epsilon": 3.1738, "timestamp": "2026-05-06T12:23:45.558254"}
+{"round": 10, "hospital_id": 0, "disease": "heart", "train_accuracy": 0.5938, "train_f1": 0.5556, "val_accuracy": 0.5, "val_f1": 0.5165, "epsilon": 2.9108, "timestamp": "2026-05-06T12:23:45.832577"}

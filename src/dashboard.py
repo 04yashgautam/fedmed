@@ -190,6 +190,18 @@ html, body, [class*="css"] {
 
 # ─────────────────────────── Data Helpers ───────────────────────────
 def load_logs(path: str) -> pd.DataFrame:
+    """
+    Load training_log.jsonl into a DataFrame.
+
+    BUG FIX: The log writes val_accuracy / val_f1 / train_accuracy / train_f1.
+    The original load_logs tried to coerce columns named 'accuracy' and 'f1'
+    which don't exist, causing dropna to silently wipe every row and the
+    dashboard to show empty charts even after a completed training run.
+
+    Fix: coerce the actual column names, then create unified 'accuracy' and
+    'f1' alias columns (preferring validation metrics) so all existing chart
+    code continues to work without modification.
+    """
     if not os.path.exists(path) or os.path.getsize(path) == 0:
         return pd.DataFrame()
     rows = []
@@ -204,12 +216,39 @@ def load_logs(path: str) -> pd.DataFrame:
                 continue
     if not rows:
         return pd.DataFrame()
+
     df = pd.DataFrame(rows)
-    for col in ["round", "accuracy", "f1", "epsilon"]:
-        df[col] = pd.to_numeric(df[col], errors="coerce")
-    df["hospital_id"] = df["hospital_id"].astype(str)
-    df = df.dropna(subset=["round", "accuracy", "f1", "epsilon"])
+
+    # Coerce all numeric columns that actually exist in the log
+    for col in ["round", "train_accuracy", "val_accuracy",
+                "train_f1", "val_f1", "epsilon"]:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+
+    # Drop rows missing the essential index columns
+    df = df.dropna(subset=["round", "epsilon"])
     df["round"] = df["round"].astype(int)
+
+    # ── Create unified 'accuracy' and 'f1' alias columns ──────────────────
+    # All chart code below references these names; we prefer val metrics.
+    if "val_accuracy" in df.columns:
+        df["accuracy"] = df["val_accuracy"]
+    elif "train_accuracy" in df.columns:
+        df["accuracy"] = df["train_accuracy"]
+    else:
+        df["accuracy"] = np.nan
+
+    if "val_f1" in df.columns:
+        df["f1"] = df["val_f1"]
+    elif "train_f1" in df.columns:
+        df["f1"] = df["train_f1"]
+    else:
+        df["f1"] = np.nan
+
+    df["accuracy"] = pd.to_numeric(df["accuracy"], errors="coerce")
+    df["f1"]       = pd.to_numeric(df["f1"],       errors="coerce")
+
+    df["hospital_id"] = df["hospital_id"].astype(str)
     df = df.sort_values(["disease", "hospital_id", "round"])
     return df
 
@@ -220,7 +259,7 @@ def saved_models():
     return [f for f in os.listdir(MODEL_DIR) if f.endswith(".pt")]
 
 
-def plotly_theme():
+def plotly_theme() -> dict:
     return dict(
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
@@ -276,10 +315,10 @@ with st.sidebar:
     df_raw = load_logs(log_path)
     if not df_raw.empty:
         df_raw["hospital_id"] = df_raw["hospital_id"].astype(str).str.strip()
-    available_diseases = sorted(df_raw["disease"].unique().tolist()) if not df_raw.empty else ["uti", "diabetes", "heart"]
+    available_diseases  = sorted(df_raw["disease"].unique().tolist()) if not df_raw.empty else ["uti", "diabetes", "heart"]
     available_hospitals = sorted(df_raw["hospital_id"].unique().tolist()) if not df_raw.empty else []
 
-    sel_diseases  = st.multiselect("Diseases", available_diseases, default=available_diseases)
+    sel_diseases  = st.multiselect("Diseases",  available_diseases,  default=available_diseases)
     sel_hospitals = st.multiselect("Hospitals", available_hospitals, default=available_hospitals)
 
     st.markdown("---")
@@ -287,7 +326,7 @@ with st.sidebar:
     eps_threshold = st.slider("Max ε warning level", 1.0, 10.0, PRIVACY_TARGET, 0.5)
 
     st.markdown("---")
-    st.markdown('<p class="mono" style="color:#334155;font-size:0.68rem;">v2.0 · FedMed Dashboard</p>', unsafe_allow_html=True)
+    st.markdown('<p class="mono" style="color:#334155;font-size:0.68rem;">v2.1 · FedMed Dashboard</p>', unsafe_allow_html=True)
 
 
 # ─────────────────────────── Load & filter data ───────────────────────────
@@ -296,7 +335,6 @@ df_all = load_logs(log_path)
 if not df_all.empty:
     df = df_all.copy()
     df["hospital_id"] = df["hospital_id"].astype(str).str.strip()
-    # Only filter if user actually changed the selection away from the full default
     if sel_diseases and set(sel_diseases) != set(available_diseases):
         df = df[df["disease"].isin(sel_diseases)]
     if sel_hospitals and set(str(h) for h in sel_hospitals) != set(available_hospitals):
@@ -321,19 +359,18 @@ if not df.empty:
     last_round  = df["round"].max()
     n_hospitals = df["hospital_id"].nunique()
     n_diseases  = df["disease"].nunique()
-    total_rows  = len(df)
 
-    latest_df   = df[df["round"] == last_round]
-    mean_acc    = latest_df["accuracy"].mean()
-    mean_f1     = latest_df["f1"].mean()
-    max_eps     = df["epsilon"].max()
-    eps_ok      = max_eps <= eps_threshold
+    latest_df = df[df["round"] == last_round]
+    mean_acc  = latest_df["accuracy"].mean()
+    mean_f1   = latest_df["f1"].mean()
+    max_eps   = df["epsilon"].max()
+    eps_ok    = max_eps <= eps_threshold
 
     kpis = [
-        ("Rounds Completed",   str(last_round),          f"{n_hospitals} hospitals · {n_diseases} diseases",   "#38bdf8"),
-        ("Avg Accuracy",       f"{mean_acc:.1%}",         f"Latest round — {n_hospitals} clients",             "#4ade80" if mean_acc >= 0.75 else "#fbbf24"),
-        ("Avg F1 Score",       f"{mean_f1:.3f}",          "Weighted macro — latest round",                     "#a78bfa"),
-        ("Max ε Spent",        f"{max_eps:.3f}",          f"Target ≤ {eps_threshold:.1f} — {'✓ OK' if eps_ok else '⚠ Over budget'}",  "#4ade80" if eps_ok else "#f87171"),
+        ("Rounds Completed", str(last_round),    f"{n_hospitals} hospitals · {n_diseases} diseases", "#38bdf8"),
+        ("Avg Val Accuracy", f"{mean_acc:.1%}",   f"Latest round — {n_hospitals} clients",           "#4ade80" if mean_acc >= 0.75 else "#fbbf24"),
+        ("Avg Val F1 Score", f"{mean_f1:.3f}",    "Weighted macro — latest round",                   "#a78bfa"),
+        ("Max ε Spent",      f"{max_eps:.3f}",    f"Target ≤ {eps_threshold:.1f} — {'✓ OK' if eps_ok else '⚠ Over budget'}", "#4ade80" if eps_ok else "#f87171"),
     ]
 
     cols = st.columns(4)
@@ -356,8 +393,9 @@ else:
 
 
 # ─────────────────────────── Tabs ───────────────────────────
-tab_overview, tab_convergence, tab_privacy, tab_fairness, tab_health, tab_data, tab_models, tab_logs = st.tabs([
+tab_overview, tab_baselines, tab_convergence, tab_privacy, tab_fairness, tab_health, tab_data, tab_models, tab_logs = st.tabs([
     "📊 Overview",
+    "🏆 FL Value",
     "📈 Convergence",
     "🔒 Privacy",
     "⚖️ Fairness",
@@ -376,7 +414,7 @@ with tab_overview:
         st.info("Waiting for training data…")
     else:
         # ── Per-disease accuracy sparklines ──
-        st.markdown('<p class="section-title">Accuracy Trend by Disease</p>', unsafe_allow_html=True)
+        st.markdown('<p class="section-title">Validation Accuracy Trend by Disease</p>', unsafe_allow_html=True)
         diseases = sorted(df["disease"].unique())
         cols = st.columns(len(diseases))
         for col, disease in zip(cols, diseases):
@@ -389,7 +427,7 @@ with tab_overview:
                 fig.add_trace(go.Scatter(
                     x=agg["round"].tolist(), y=agg["accuracy"].tolist(),
                     mode="lines+markers",
-                    name="Accuracy",
+                    name="Val Accuracy",
                     line=dict(color=color, width=2.5),
                     marker=dict(size=5),
                     fill="tozeroy",
@@ -402,27 +440,28 @@ with tab_overview:
                     height=200,
                     showlegend=False,
                     xaxis=dict(title="Round", showgrid=False, color="#475569"),
-                    yaxis=dict(title="Acc", range=[0, 1.05], color="#475569", showgrid=True, gridcolor="#1e293b"),
+                    yaxis=dict(title="Val Acc", range=[0, 1.05], color="#475569", showgrid=True, gridcolor="#1e293b"),
                 )
                 st.plotly_chart(fig, use_container_width=True, key=f"overview_acc_{disease}")
 
         # ── Per-hospital latest round summary ──
         st.markdown('<p class="section-title">Hospital Summary — Latest Round</p>', unsafe_allow_html=True)
         latest = df[df["round"] == df["round"].max()].copy()
-        latest["Status"] = latest.apply(lambda r: health_badge(r["accuracy"], r["f1"], r["epsilon"]), axis=1)
+        latest["Status"]   = latest.apply(lambda r: health_badge(r["accuracy"], r["f1"], r["epsilon"]), axis=1)
         latest["Hospital"] = "H" + latest["hospital_id"]
 
         display_cols = ["Hospital", "disease", "round", "accuracy", "f1", "epsilon", "Status"]
-        display_df = latest[display_cols].rename(columns={"disease": "Disease", "round": "Round",
-                                                           "accuracy": "Accuracy", "f1": "F1", "epsilon": "ε"})
-        display_df["Accuracy"] = display_df["Accuracy"].map("{:.3f}".format)
-        display_df["F1"]       = display_df["F1"].map("{:.3f}".format)
-        display_df["ε"]        = display_df["ε"].map("{:.4f}".format)
-
+        display_df = latest[display_cols].rename(columns={
+            "disease": "Disease", "round": "Round",
+            "accuracy": "Val Acc", "f1": "Val F1", "epsilon": "ε",
+        })
+        display_df["Val Acc"] = display_df["Val Acc"].map("{:.3f}".format)
+        display_df["Val F1"]  = display_df["Val F1"].map("{:.3f}".format)
+        display_df["ε"]       = display_df["ε"].map("{:.4f}".format)
         st.markdown(display_df.to_html(escape=False, index=False, classes=""), unsafe_allow_html=True)
 
         # ── Scatter: Acc vs F1 (bubble=ε) ──
-        st.markdown('<p class="section-title">Accuracy vs F1 — Bubble Size = ε Spend</p>', unsafe_allow_html=True)
+        st.markdown('<p class="section-title">Val Accuracy vs F1 — Bubble Size = ε Spend</p>', unsafe_allow_html=True)
         scatter_df = latest.assign(Hospital="H" + latest["hospital_id"]).copy()
         scatter_df = scatter_df[
             (scatter_df["accuracy"].between(0, 1)) & (scatter_df["f1"].between(0, 1))
@@ -437,7 +476,7 @@ with tab_overview:
                     mode="markers",
                     name=disease.upper(),
                     text=[f"H{h} · ε={e:.3f}" for h, e in zip(dset["hospital_id"], dset["epsilon"])],
-                    hovertemplate="%{text}<br>Acc=%{x:.3f} F1=%{y:.3f}<extra></extra>",
+                    hovertemplate="%{text}<br>ValAcc=%{x:.3f} F1=%{y:.3f}<extra></extra>",
                     marker=dict(
                         color=DISEASE_COLOR.get(disease, "#94a3b8"),
                         size=[max(8, e * 3) for e in dset["epsilon"].tolist()],
@@ -447,20 +486,103 @@ with tab_overview:
                 ))
             fig_scatter.update_layout(
                 **plotly_theme(), height=350,
-                xaxis=dict(range=[-0.05, 1.05], title="Accuracy", gridcolor="#1e293b", showgrid=True),
-                yaxis=dict(range=[-0.05, 1.05], title="F1 Score", gridcolor="#1e293b", showgrid=True),
+                xaxis=dict(range=[-0.05, 1.05], title="Val Accuracy", gridcolor="#1e293b", showgrid=True),
+                yaxis=dict(range=[-0.05, 1.05], title="Val F1 Score", gridcolor="#1e293b", showgrid=True),
             )
             st.plotly_chart(fig_scatter, use_container_width=True, key="scatter_acc_f1")
 
 
 # ══════════════════════════════════════════════════════
-# TAB 2 — CONVERGENCE
+# TAB 2 — FL VALUE (BEFORE VS AFTER)
+# ══════════════════════════════════════════════════════
+with tab_baselines:
+    st.markdown('<p class="section-title">Before vs. After: The Value of Federated Learning</p>', unsafe_allow_html=True)
+    
+    baseline_file = os.path.join(os.path.dirname(__file__), "reports", "baselines.json")
+    
+    if not os.path.exists(baseline_file):
+        st.markdown("""
+        <div class="warn-box">
+          ⚠️ <b>Baseline data not found.</b> Run <code>python generate_baselines.py</code> to 
+          generate Local and Centralized performance metrics for comparison.
+        </div>
+        """, unsafe_allow_html=True)
+    elif df.empty:
+        st.info("Waiting for federated training data to compare against baselines...")
+    else:
+        with open(baseline_file, "r") as f:
+            baselines = json.load(f)
+            
+        st.markdown("""
+        <div class="info-box">
+          <b>Local Only (Before FL):</b> Hospital trains entirely in isolation on its limited data.<br>
+          <b>Federated (After FL):</b> Hospital collaborates via FedMed without sharing data.<br>
+          <b>Centralized:</b> The theoretical maximum if all hospitals violated privacy and pooled their data.
+        </div>
+        """, unsafe_allow_html=True)
+
+        diseases = sorted(df["disease"].unique())
+        cols = st.columns(len(diseases))
+        
+        for col, disease in zip(cols, diseases):
+            with col:
+                if disease not in baselines:
+                    continue
+                
+                # Get the latest federated accuracies for this disease
+                latest_fl = df[(df["disease"] == disease) & (df["round"] == df["round"].max())]
+                
+                hospitals = sorted(latest_fl["hospital_id"].unique())
+                local_accs = [baselines[disease]["local"].get(f"H{h}", 0.0) for h in hospitals]
+                fl_accs = [latest_fl[latest_fl["hospital_id"] == h]["accuracy"].values[0] for h in hospitals]
+                h_labels = [f"H{h}" for h in hospitals]
+                
+                centralized_acc = baselines[disease]["centralized"]
+
+                fig = go.Figure()
+                
+                # 1. Local (Before)
+                fig.add_trace(go.Bar(
+                    name='Local Only (Before FL)',
+                    x=h_labels, y=local_accs,
+                    marker_color='#f87171', # Red
+                    text=[f"{val:.2f}" for val in local_accs], textposition='auto'
+                ))
+                
+                # 2. Federated (After)
+                fig.add_trace(go.Bar(
+                    name='Federated (After FL)',
+                    x=h_labels, y=fl_accs,
+                    marker_color='#38bdf8', # Blue
+                    text=[f"{val:.2f}" for val in fl_accs], textposition='auto'
+                ))
+
+                # 3. Centralized (Upper Bound Line)
+                fig.add_hline(
+                    y=centralized_acc, 
+                    line_dash="dash", line_color="#4ade80", # Green
+                    annotation_text=f"Centralized Upper Bound ({centralized_acc:.2f})",
+                    annotation_font_color="#4ade80"
+                )
+
+                fig.update_layout(
+                    **plotly_theme(),
+                    barmode='group',
+                    title=dict(text=f"<b>{disease.upper()}</b>", font=dict(color=DISEASE_COLOR.get(disease, "#fff"))),
+                    yaxis=dict(title='Validation Accuracy', range=[0, 1.1], gridcolor="#1e293b"),
+                    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+                )
+                st.plotly_chart(fig, use_container_width=True, key=f"baseline_{disease}")
+
+
+# ══════════════════════════════════════════════════════
+# TAB 3 — CONVERGENCE
 # ══════════════════════════════════════════════════════
 with tab_convergence:
     if df.empty:
         st.info("No data yet.")
     else:
-        st.markdown('<p class="section-title">Per-Hospital Accuracy Convergence</p>', unsafe_allow_html=True)
+        st.markdown('<p class="section-title">Per-Hospital Validation Accuracy Convergence</p>', unsafe_allow_html=True)
         diseases = sorted(df["disease"].unique())
 
         view = st.radio("View mode", ["Split by disease", "Combined"], horizontal=True, key="conv_view")
@@ -484,7 +606,7 @@ with tab_convergence:
                     fig.update_layout(**plotly_theme(), height=320,
                                       title=dict(text=f"<b>{disease.upper()}</b>",
                                                  font=dict(color=DISEASE_COLOR.get(disease), size=13)),
-                                      xaxis_title="Round", yaxis_title="Accuracy",
+                                      xaxis_title="Round", yaxis_title="Val Accuracy",
                                       yaxis=dict(range=[0, 1.05], gridcolor="#1e293b"),
                                       xaxis=dict(showgrid=False),
                                       legend=dict(font=dict(size=10)))
@@ -501,14 +623,43 @@ with tab_convergence:
                     line=dict(color=DISEASE_COLOR.get(disease), width=2.5),
                 ))
             fig.update_layout(**plotly_theme(), height=350,
-                              yaxis=dict(range=[0, 1.05], gridcolor="#1e293b", title="Mean Accuracy"),
+                              yaxis=dict(range=[0, 1.05], gridcolor="#1e293b", title="Mean Val Accuracy"),
                               xaxis=dict(showgrid=False, title="Round"))
             st.plotly_chart(fig, use_container_width=True, key="conv_combined")
 
+        # ── Train vs Val accuracy ──
+        st.markdown('<p class="section-title">Train vs Validation Accuracy (Overfitting Check)</p>', unsafe_allow_html=True)
+        if "train_accuracy" in df.columns and "val_accuracy" in df.columns:
+            cols2 = st.columns(len(diseases))
+            for col, disease in zip(cols2, diseases):
+                with col:
+                    ddf = df[df["disease"] == disease]
+                    agg = ddf.groupby("round")[["train_accuracy", "val_accuracy"]].mean().reset_index()
+                    fig_tv = go.Figure()
+                    fig_tv.add_trace(go.Scatter(
+                        x=agg["round"].tolist(), y=agg["train_accuracy"].tolist(),
+                        mode="lines", name="Train", line=dict(color="#64748b", width=2, dash="dot"),
+                    ))
+                    fig_tv.add_trace(go.Scatter(
+                        x=agg["round"].tolist(), y=agg["val_accuracy"].tolist(),
+                        mode="lines+markers", name="Val",
+                        line=dict(color=DISEASE_COLOR.get(disease, "#94a3b8"), width=2.5),
+                    ))
+                    fig_tv.update_layout(**plotly_theme(), height=260,
+                                         title=dict(text=f"<b>{disease.upper()}</b>",
+                                                    font=dict(color=DISEASE_COLOR.get(disease), size=13)),
+                                         xaxis_title="Round", yaxis_title="Accuracy",
+                                         yaxis=dict(range=[0, 1.05], gridcolor="#1e293b"),
+                                         xaxis=dict(showgrid=False),
+                                         legend=dict(font=dict(size=9)))
+                    st.plotly_chart(fig_tv, use_container_width=True, key=f"trainval_{disease}")
+        else:
+            st.info("Train/val split columns not found in log — run a fresh training to see this chart.")
+
         # ── F1 convergence ──
-        st.markdown('<p class="section-title">F1 Score Convergence</p>', unsafe_allow_html=True)
-        cols2 = st.columns(len(diseases))
-        for col, disease in zip(cols2, diseases):
+        st.markdown('<p class="section-title">Val F1 Score Convergence</p>', unsafe_allow_html=True)
+        cols3 = st.columns(len(diseases))
+        for col, disease in zip(cols3, diseases):
             with col:
                 ddf = df[df["disease"] == disease]
                 fig = go.Figure()
@@ -527,14 +678,14 @@ with tab_convergence:
                 fig.update_layout(**plotly_theme(), height=260,
                                   title=dict(text=f"<b>{disease.upper()}</b>",
                                              font=dict(color=DISEASE_COLOR.get(disease), size=13)),
-                                  xaxis_title="Round", yaxis_title="F1",
+                                  xaxis_title="Round", yaxis_title="Val F1",
                                   yaxis=dict(range=[0, 1.05], gridcolor="#1e293b"),
                                   xaxis=dict(showgrid=False),
                                   legend=dict(font=dict(size=9)))
                 st.plotly_chart(fig, use_container_width=True, key=f"f1_{disease}")
 
         # ── Convergence velocity ──
-        st.markdown('<p class="section-title">Convergence Velocity (Δ Accuracy Round-over-Round)</p>', unsafe_allow_html=True)
+        st.markdown('<p class="section-title">Convergence Velocity (Δ Val Accuracy Round-over-Round)</p>', unsafe_allow_html=True)
         velocity_rows = []
         for disease in diseases:
             agg = df[df["disease"] == disease].groupby("round")["accuracy"].mean().reset_index()
@@ -559,13 +710,13 @@ with tab_convergence:
             **plotly_theme(), height=280, barmode="group",
             xaxis=dict(title="Round", dtick=1, showgrid=False,
                        tickmode="linear", tick0=1),
-            yaxis=dict(title="Δ Accuracy", gridcolor="#1e293b"),
+            yaxis=dict(title="Δ Val Accuracy", gridcolor="#1e293b"),
         )
         st.plotly_chart(fig_vel, use_container_width=True, key="velocity")
 
 
 # ══════════════════════════════════════════════════════
-# TAB 3 — PRIVACY BUDGET
+# TAB 4 — PRIVACY BUDGET
 # ══════════════════════════════════════════════════════
 with tab_privacy:
     if df.empty:
@@ -619,8 +770,8 @@ with tab_privacy:
         st.markdown("""
         <div class="info-box">
           Each point = one (hospital, round). Higher ε = more privacy spent.
-          Ideal models cluster top-left (high accuracy, low ε). Hospital 0 (UTI) shows a known 
-          degenerate cluster caused by extreme data skew via Dirichlet splitting.
+          Ideal models cluster top-left (high accuracy, low ε).
+          Run <code>python privacy_curve.py</code> for a full ε sweep plot.
         </div>
         """, unsafe_allow_html=True)
         tradeoff_df = df[df["accuracy"].between(0, 1)].reset_index(drop=True)
@@ -640,7 +791,7 @@ with tab_privacy:
                     name=f"H{hid}",
                     showlegend=(i == 1),
                     text=[f"Round {r}" for r in hset["round"].tolist()],
-                    hovertemplate=f"H{{hid}} %{{text}}<br>ε=%{{x:.3f}} Acc=%{{y:.3f}}<extra></extra>",
+                    hovertemplate=f"H{{hid}} %{{text}}<br>ε=%{{x:.3f}} ValAcc=%{{y:.3f}}<extra></extra>",
                     marker=dict(
                         color=DISEASE_COLOR.get(disease, "#94a3b8"),
                         size=7, opacity=0.75,
@@ -650,7 +801,7 @@ with tab_privacy:
         fig_tradeoff.update_layout(
             **plotly_theme(), height=300, showlegend=False,
         )
-        fig_tradeoff.update_yaxes(range=[-0.05, 1.05], title_text="Accuracy", gridcolor="#1e293b")
+        fig_tradeoff.update_yaxes(range=[-0.05, 1.05], title_text="Val Accuracy", gridcolor="#1e293b")
         fig_tradeoff.update_xaxes(title_text="ε (privacy spend)", showgrid=False)
         st.plotly_chart(fig_tradeoff, use_container_width=True, key="tradeoff")
 
@@ -667,24 +818,25 @@ with tab_privacy:
 
 
 # ══════════════════════════════════════════════════════
-# TAB 4 — FAIRNESS
+# TAB 5 — FAIRNESS
 # ══════════════════════════════════════════════════════
 with tab_fairness:
     if df.empty:
         st.info("No data yet.")
     else:
-        st.markdown('<p class="section-title">Fairness Heatmap — Accuracy by Hospital × Disease</p>', unsafe_allow_html=True)
+        st.markdown('<p class="section-title">Fairness Heatmap — Val Accuracy by Hospital × Disease</p>', unsafe_allow_html=True)
         st.markdown("""
         <div class="warn-box">
           Fairness check: accuracy should not vary wildly across hospitals for the same disease.
-          Large variance = data heterogeneity (IID violation) — common with Dirichlet α=0.5.
+          Large variance = data heterogeneity (IID violation). Run <code>noniid_analysis.py</code>
+          to quantify this effect across different Dirichlet α values.
         </div>
         """, unsafe_allow_html=True)
 
         last_round = df["round"].max()
         latest = df[df["round"] == last_round]
 
-        for metric, label in [("accuracy", "Accuracy"), ("f1", "F1 Score")]:
+        for metric, label in [("accuracy", "Val Accuracy"), ("f1", "Val F1 Score")]:
             pivot = latest.pivot_table(index="hospital_id", columns="disease", values=metric, aggfunc="mean")
             fig, ax = plt.subplots(figsize=(8, 3.5))
             fig.patch.set_facecolor("#0a0f1a")
@@ -708,16 +860,16 @@ with tab_fairness:
             plt.close()
 
         # ── Per-hospital variance ──
-        st.markdown('<p class="section-title">Accuracy Variance Across Rounds (Stability)</p>', unsafe_allow_html=True)
+        st.markdown('<p class="section-title">Val Accuracy Variance Across Rounds (Stability)</p>', unsafe_allow_html=True)
         var_df = df.groupby(["disease", "hospital_id"])["accuracy"].agg(["mean", "std"]).reset_index()
-        var_df.columns = ["Disease", "Hospital", "Mean Acc", "Std Dev"]
-        var_df["CV"] = (var_df["Std Dev"] / var_df["Mean Acc"]).map("{:.3f}".format)
-        var_df["Mean Acc"] = var_df["Mean Acc"].map("{:.3f}".format)
-        var_df["Std Dev"]  = var_df["Std Dev"].map("{:.3f}".format)
+        var_df.columns = ["Disease", "Hospital", "Mean Val Acc", "Std Dev"]
+        var_df["CV"] = (var_df["Std Dev"] / var_df["Mean Val Acc"]).map("{:.3f}".format)
+        var_df["Mean Val Acc"] = var_df["Mean Val Acc"].map("{:.3f}".format)
+        var_df["Std Dev"]      = var_df["Std Dev"].map("{:.3f}".format)
         st.dataframe(var_df, use_container_width=True, hide_index=True)
 
         # ── Jitter plot ──
-        st.markdown('<p class="section-title">Accuracy Distribution (All Rounds)</p>', unsafe_allow_html=True)
+        st.markdown('<p class="section-title">Val Accuracy Distribution (All Rounds)</p>', unsafe_allow_html=True)
         violin_df = df.reset_index(drop=True)
         fig_box = go.Figure()
         for disease in sorted(violin_df["disease"].unique()):
@@ -736,19 +888,18 @@ with tab_fairness:
             ))
         fig_box.update_layout(
             **plotly_theme(), height=380, showlegend=True,
-            yaxis=dict(range=[-0.05, 1.05], title="Accuracy", gridcolor="#1e293b"),
+            yaxis=dict(range=[-0.05, 1.05], title="Val Accuracy", gridcolor="#1e293b"),
             xaxis=dict(title="Disease"),
         )
         st.plotly_chart(fig_box, use_container_width=True, key="violin")
 
 
 # ══════════════════════════════════════════════════════
-# TAB 5 — MODEL HEALTH
+# TAB 6 — MODEL HEALTH
 # ══════════════════════════════════════════════════════
 with tab_health:
     st.markdown('<p class="section-title">Model Health Diagnostics</p>', unsafe_allow_html=True)
 
-    # ── Issue detection ──
     issues_found = False
 
     if not df.empty:
@@ -757,12 +908,11 @@ with tab_health:
         if not uti_h0.empty and uti_h0["accuracy"].mean() < 0.3:
             st.markdown("""
             <div class="alert-box">
-              🔴 <b>Critical — Hospital 0 (UTI)</b>: Accuracy stuck near random chance (~0.2).
-              This is caused by an extreme Dirichlet split (α=0.5). Hospital 0 received
-              mostly one class. FedAvg global weights conflict with local class imbalance.
+              🔴 <b>Critical — Hospital 0 (UTI)</b>: Val accuracy stuck near random chance (~0.2).
+              Caused by an extreme Dirichlet split. Hospital 0 received mostly one class.
               <br><br>
               <b>Fix</b>: Increase <code>ALPHA</code> in <code>data_prep.py</code> (e.g. 1.0 or 2.0),
-              use <code>MIN_SAMPLES_PER_CLIENT</code> enforcement, or apply class-weighted loss.
+              or apply class-weighted loss. Run <code>noniid_analysis.py</code> to characterise the effect.
             </div>
             """, unsafe_allow_html=True)
             issues_found = True
@@ -781,25 +931,36 @@ with tab_health:
 
         # Check non-convergence
         for disease in df["disease"].unique():
-            last_r = df["round"].max()
+            last_r   = df["round"].max()
             late_acc = df[(df["disease"] == disease) & (df["round"] >= max(1, last_r - 2))]["accuracy"].mean()
             if late_acc < 0.6:
                 st.markdown(f"""
                 <div class="warn-box">
-                  ⚠️ <b>{disease.upper()}</b>: Late-round accuracy ({late_acc:.2f}) still below 0.6.
+                  ⚠️ <b>{disease.upper()}</b>: Late-round val accuracy ({late_acc:.2f}) still below 0.6.
                   Consider more rounds, higher LR, or improved data distribution.
                 </div>
                 """, unsafe_allow_html=True)
                 issues_found = True
 
-        # Model saving issue
-        st.markdown("""
-        <div class="alert-box">
-          🔴 <b>No Model Checkpoint Saving</b>: Your current code does <em>not</em> save
-          the aggregated global model after training. See the "Models" tab for the fix.
-        </div>
-        """, unsafe_allow_html=True)
-        issues_found = True
+        # BUG FIX: removed hardcoded "No Model Checkpoint Saving" alert.
+        # The server.py already saves checkpoints after each aggregation.
+        # Instead, show a dynamic check based on what's actually on disk.
+        model_files = saved_models()
+        if not model_files:
+            st.markdown("""
+            <div class="warn-box">
+              ⚠️ <b>No checkpoints found in models/</b> — training may not have completed yet,
+              or the models/ directory is not accessible from this path.
+            </div>
+            """, unsafe_allow_html=True)
+            issues_found = True
+        else:
+            st.markdown(f"""
+            <div class="success-box">
+              ✓ {len(model_files)} checkpoint(s) found in <code>models/</code>.
+              Run <code>python evaluate.py --all --save-report</code> for full evaluation reports.
+            </div>
+            """, unsafe_allow_html=True)
 
         if not issues_found:
             st.markdown("""
@@ -812,21 +973,21 @@ with tab_health:
         health_rows = []
         for _, row in df[df["round"] == last_round].iterrows():
             acc_ok  = row["accuracy"] >= 0.75
-            f1_ok   = row["f1"] >= 0.65
-            eps_ok2 = row["epsilon"] <= eps_threshold
+            f1_ok   = row["f1"]       >= 0.65
+            eps_ok2 = row["epsilon"]  <= eps_threshold
             issues  = []
-            if not acc_ok:  issues.append("Low Acc")
-            if not f1_ok:   issues.append("Low F1")
+            if not acc_ok:  issues.append("Low Val Acc")
+            if not f1_ok:   issues.append("Low Val F1")
             if not eps_ok2: issues.append("ε Over")
             status = "🟢 OK" if not issues else ("🟡 Warn" if len(issues) == 1 else "🔴 Poor")
             health_rows.append({
                 "Hospital": f"H{row['hospital_id']}",
-                "Disease": row["disease"],
-                "Accuracy": f"{row['accuracy']:.3f}",
-                "F1": f"{row['f1']:.3f}",
-                "ε": f"{row['epsilon']:.4f}",
-                "Status": status,
-                "Issues": ", ".join(issues) if issues else "—",
+                "Disease":  row["disease"],
+                "Val Acc":  f"{row['accuracy']:.3f}",
+                "Val F1":   f"{row['f1']:.3f}",
+                "ε":        f"{row['epsilon']:.4f}",
+                "Status":   status,
+                "Issues":   ", ".join(issues) if issues else "—",
             })
         st.dataframe(pd.DataFrame(health_rows), use_container_width=True, hide_index=True)
     else:
@@ -835,18 +996,18 @@ with tab_health:
     # ── Architecture summary ──
     st.markdown('<p class="section-title">Model Architecture</p>', unsafe_allow_html=True)
     arch_data = {
-        "Disease": ["UTI", "Diabetes", "Heart"],
-        "Input Dim": [6, 8, 13],
-        "Hidden": ["64→32", "64→32", "64→32"],
-        "Classes": [2, 2, 2],
+        "Disease":       ["UTI", "Diabetes", "Heart"],
+        "Input Dim":     [6, 8, 13],
+        "Hidden":        ["64→32", "64→32", "64→32"],
+        "Classes":       [2, 2, 2],
         "Params (est.)": ["~2.4K", "~2.6K", "~3.0K"],
-        "Dropout": ["0.3", "0.3", "0.3"],
+        "Dropout":       ["0.3", "0.3", "0.3"],
     }
     st.dataframe(pd.DataFrame(arch_data), use_container_width=True, hide_index=True)
 
 
 # ══════════════════════════════════════════════════════
-# TAB 6 — DATA EXPLORER
+# TAB 7 — DATA EXPLORER
 # ══════════════════════════════════════════════════════
 with tab_data:
     st.markdown('<p class="section-title">Upload & Explore Hospital CSV Data</p>', unsafe_allow_html=True)
@@ -861,7 +1022,6 @@ with tab_data:
 
     if uploaded_csv:
         csv_df = pd.read_csv(uploaded_csv)
-        fname  = uploaded_csv.name
 
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Rows", len(csv_df))
@@ -907,7 +1067,6 @@ with tab_data:
         st.dataframe(csv_df.head(50), use_container_width=True)
 
     else:
-        # ── Show available CSVs from DATA_DIR ──
         if os.path.exists(DATA_DIR):
             csvs = [f for f in os.listdir(DATA_DIR) if f.endswith(".csv")]
             if csvs:
@@ -928,7 +1087,7 @@ with tab_data:
 
 
 # ══════════════════════════════════════════════════════
-# TAB 7 — MODELS
+# TAB 8 — MODELS
 # ══════════════════════════════════════════════════════
 with tab_models:
     st.markdown('<p class="section-title">Saved Models</p>', unsafe_allow_html=True)
@@ -938,6 +1097,7 @@ with tab_models:
         st.markdown(f"""
         <div class="success-box">
           ✓ Found {len(models)} saved model checkpoint(s) in <code>models/</code>.
+          Run <code>python evaluate.py --all --save-report</code> to generate full evaluation reports.
         </div>
         """, unsafe_allow_html=True)
         for m in models:
@@ -947,68 +1107,25 @@ with tab_models:
     else:
         st.markdown("""
         <div class="alert-box">
-          🔴 <b>No saved models found.</b> Your training simulation does not persist 
-          the aggregated global model. Apply the fix below.
+          🔴 <b>No saved models found.</b> Run <code>python main.py</code> first.
+          The server saves a checkpoint after every aggregation round automatically.
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown('<p class="section-title">How to Save the Global Model After Training</p>', unsafe_allow_html=True)
-    st.markdown("""
-    <div class="info-box">
-      In <b>simulation mode</b> (flwr.simulation), the server aggregates weights in memory.
-      To save them you need to hook into the strategy's <code>aggregate_fit</code> method.
-      Add the code below to <code>server.py</code> and create a <code>models/</code> directory.
-    </div>
-    """, unsafe_allow_html=True)
-
+    st.markdown('<p class="section-title">How to Run Inference</p>', unsafe_allow_html=True)
     st.code("""
-# server.py — add model saving inside FedMedStrategy
+# Interactive (prompts for each feature):
+python inference.py --disease diabetes
 
-import torch
-import os
-from model import DiagnosticMLP, set_parameters, DISEASE_CONFIG
+# Pass features directly:
+python inference.py --disease diabetes --features 6,148,72,35,0,33.6,0.627,50
 
-MODEL_DIR = os.path.join(os.path.dirname(__file__), "models")
-os.makedirs(MODEL_DIR, exist_ok=True)
+# Batch CSV inference:
+python inference.py --disease uti --csv data/hospital_0_uti.csv --csv-scaled
 
-class FedMedStrategy(fl.server.strategy.FedAvg):
-
-    def __init__(self, disease: str, **kwargs):
-        super().__init__(**kwargs)
-        self.disease = disease          # pass disease name in from main.py
-
-    def aggregate_fit(self, server_round, results, failures):
-        aggregated_params, metrics = super().aggregate_fit(server_round, results, failures)
-
-        if aggregated_params is not None:
-            # Save checkpoint every round (or just the last one)
-            cfg    = DISEASE_CONFIG[self.disease]
-            model  = DiagnosticMLP(cfg["input_dim"], cfg["num_classes"])
-            weights = parameters_to_ndarrays(aggregated_params)
-            set_parameters(model, weights)
-
-            path = os.path.join(MODEL_DIR, f"global_{self.disease}_round{server_round}.pt")
-            torch.save(model.state_dict(), path)
-            print(f"  [Server] Saved global model → {path}")
-
-        return aggregated_params, metrics
-
-
-# main.py — pass disease name to strategy
-def get_strategy(num_clients: int, disease: str) -> FedMedStrategy:
-    return FedMedStrategy(
-        disease=disease,
-        fraction_fit=1.0,
-        ...
-    )
-
-# In the simulation loop:
-for disease in DISEASES:
-    fl.simulation.start_simulation(
-        ...
-        strategy=get_strategy(num_clients=NUM_CLIENTS, disease=disease),
-    )
-""", language="python")
+# Full evaluation report (all diseases):
+python evaluate.py --all --save-report
+""", language="bash")
 
     st.markdown('<p class="section-title">How to Load a Saved Model for Inference</p>', unsafe_allow_html=True)
     st.code("""
@@ -1018,35 +1135,34 @@ from model import DiagnosticMLP, DISEASE_CONFIG
 disease  = "diabetes"
 cfg      = DISEASE_CONFIG[disease]
 model    = DiagnosticMLP(cfg["input_dim"], cfg["num_classes"])
-model.load_state_dict(torch.load("models/global_diabetes_round10.pt"))
+ckpt     = torch.load("models/global_diabetes_round10.pt", weights_only=False)
+model.load_state_dict(ckpt["state_dict"])
 model.eval()
 
-# Inference
-import numpy as np, torch
+import numpy as np
 X = torch.tensor(np.array([[...]], dtype=np.float32))   # shape (1, 8)
 with torch.no_grad():
-    probs  = torch.softmax(model(X), dim=1)
-    pred   = probs.argmax(dim=1).item()
+    probs = torch.softmax(model(X), dim=1)
+    pred  = probs.argmax(dim=1).item()
 print(f"Prediction: {pred}, Probabilities: {probs}")
 """, language="python")
 
 
 # ══════════════════════════════════════════════════════
-# TAB 8 — RAW LOGS
+# TAB 9 — RAW LOGS
 # ══════════════════════════════════════════════════════
 with tab_logs:
     st.markdown('<p class="section-title">Raw Training Log</p>', unsafe_allow_html=True)
 
     if not df_all.empty:
-        # Filters
         col1, col2, col3 = st.columns(3)
         with col1:
-            f_disease  = st.multiselect("Disease", sorted(df_all["disease"].unique()), key="log_dis")
+            f_disease  = st.multiselect("Disease",  sorted(df_all["disease"].unique()), key="log_dis")
         with col2:
             f_hospital = st.multiselect("Hospital", sorted(df_all["hospital_id"].unique()), key="log_hosp")
         with col3:
-            f_round    = st.slider("Round range", int(df_all["round"].min()),
-                                   int(df_all["round"].max()),
+            f_round    = st.slider("Round range",
+                                   int(df_all["round"].min()), int(df_all["round"].max()),
                                    (int(df_all["round"].min()), int(df_all["round"].max())),
                                    key="log_round")
 
@@ -1055,10 +1171,15 @@ with tab_logs:
         if f_hospital: filtered = filtered[filtered["hospital_id"].isin(f_hospital)]
         filtered = filtered[(filtered["round"] >= f_round[0]) & (filtered["round"] <= f_round[1])]
 
+        # Show only the meaningful columns
+        show_cols = [c for c in ["round", "hospital_id", "disease",
+                                  "train_accuracy", "val_accuracy",
+                                  "train_f1", "val_f1", "epsilon", "timestamp"]
+                     if c in filtered.columns]
         st.caption(f"Showing {len(filtered)} / {len(df_all)} rows")
-        st.dataframe(filtered.sort_values(["round", "hospital_id"]), use_container_width=True, hide_index=True)
+        st.dataframe(filtered[show_cols].sort_values(["round", "hospital_id"]),
+                     use_container_width=True, hide_index=True)
 
-        # Export
         csv_bytes = filtered.to_csv(index=False).encode("utf-8")
         st.download_button(
             "⬇️ Download filtered log as CSV",
